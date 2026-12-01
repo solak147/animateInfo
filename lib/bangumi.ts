@@ -18,7 +18,7 @@ export type Anime = {
   officialUrl: string;
 };
 export type AnimeTrailer = { embedUrl: string; url: string };
-export type AnimeTheme = { id: string; label: string; title: string; artists: string[]; videoUrl: string; videoType: string; sourceUrl: string };
+export type AnimeTheme = { id: string; label: string; title: string; artists: string[]; videoUrl: string; videoType: string; videoUrls: { url: string; type: string; resolution: number | null }[]; sourceUrl: string };
 export type CharacterCredit = {
   id: number;
   name: string;
@@ -29,6 +29,12 @@ export type CharacterCredit = {
 export type AnimeCredits = { characters: CharacterCredit[] };
 export type BangumiComment = { id: number; content: string; score: number | null; author: string; url: string };
 export type RelatedAnime = { id: number; title: string; coverImage: string; relation: string };
+export type AniListInfo = {
+  studios: { name: string; siteUrl: string }[];
+  staff: { name: string; role: string }[];
+  nextEpisode: number | null;
+  nextAirAt: number | null;
+};
 
 type BangumiSubject = Record<string, any>;
 
@@ -101,6 +107,32 @@ async function request(path: string, revalidate = 3600) {
     signal: AbortSignal.timeout(8000),
     next: { revalidate },
   });
+}
+
+export async function searchAnime(keyword: string): Promise<Anime[]> {
+  const value = keyword.trim();
+  if (!value) return [];
+  try {
+    const contact = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    const response = await fetch(`${endpoint}/search/subjects`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        "User-Agent": process.env.BANGUMI_USER_AGENT || `AnimeSeasonRadar/1.0 (${contact})`,
+      },
+      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({ keyword: value, filter: { type: [2] } }),
+      next: { revalidate: 3600 },
+    });
+    if (!response.ok) return [];
+    const result = await response.json();
+    const rows: BangumiSubject[] = Array.isArray(result.data) ? result.data : Array.isArray(result) ? result : [];
+    return rows.filter(subject => subject.type === 2).slice(0, 24).map(subject => mapSubject(subject));
+  } catch (error) {
+    console.error("Unable to search Bangumi anime", error);
+    return [];
+  }
 }
 
 export async function getSeasonAnime(year?: number, season?: string): Promise<Anime[]> {
@@ -222,30 +254,55 @@ export async function getRelatedAnime(id: string): Promise<RelatedAnime[]> {
   }
 }
 
-const trailerQuery = `query FindAnimeTrailer($search: String!) { Page(page: 1, perPage: 10) { media(search: $search, type: ANIME, sort: SEARCH_MATCH, isAdult: false) { id title { romaji english native } seasonYear trailer { site id } } } }`;
+const anilistQuery = `query FindAnimeDetails($search: String!) { Page(page: 1, perPage: 10) { media(search: $search, type: ANIME, sort: SEARCH_MATCH, isAdult: false) { id title { romaji english native } seasonYear trailer { site id } nextAiringEpisode { episode airingAt } studios(isMain: true) { nodes { name siteUrl } } staff(perPage: 8 sort: RELEVANCE) { edges { role node { name { full } } } } } } }`;
 
 function normalizeTitle(value: string) {
   return value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 async function findAniListAnime(anime: Anime): Promise<Record<string, any> | null> {
-  const title = anime.englishTitle.trim();
-  if (!title) return null;
-  const response = await fetch("https://graphql.anilist.co", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ query: trailerQuery, variables: { search: title } }),
-    next: { revalidate: 86400 },
-  });
-  if (!response.ok) return null;
-  const results = (await response.json()).data?.Page?.media || [];
   const targetNames = new Set([anime.englishTitle, anime.title].map(normalizeTitle).filter(Boolean));
-  return results.find((item: Record<string, any>) => {
-    const names = [item.title?.romaji, item.title?.english, item.title?.native].filter(Boolean).map(normalizeTitle);
-    const exactTitleMatch = names.some((name: string) => targetNames.has(name));
-    const yearMatches = !anime.seasonYear || !item.seasonYear || Math.abs(item.seasonYear - anime.seasonYear) <= 1;
-    return exactTitleMatch && yearMatches;
-  }) || null;
+  const titles = [...new Set([anime.englishTitle, anime.title].map(value => value.trim()).filter(Boolean))];
+  for (const title of titles) {
+    const response = await fetch("https://graphql.anilist.co", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ query: anilistQuery, variables: { search: title } }),
+      next: { revalidate: 86400 },
+    });
+    if (!response.ok) continue;
+    const results = (await response.json()).data?.Page?.media || [];
+    const matched = results.find((item: Record<string, any>) => {
+      const names = [item.title?.romaji, item.title?.english, item.title?.native].filter(Boolean).map(normalizeTitle);
+      const exactTitleMatch = names.some((name: string) => targetNames.has(name));
+      const yearMatches = !anime.seasonYear || !item.seasonYear || Math.abs(item.seasonYear - anime.seasonYear) <= 1;
+      return exactTitleMatch && yearMatches;
+    });
+    if (matched) return matched;
+  }
+  return null;
+}
+
+export async function getAniListInfo(anime: Anime): Promise<AniListInfo> {
+  const empty: AniListInfo = { studios: [], staff: [], nextEpisode: null, nextAirAt: null };
+  try {
+    const matched = await findAniListAnime(anime);
+    if (!matched) return empty;
+    return {
+      studios: (Array.isArray(matched.studios?.nodes) ? matched.studios.nodes : [])
+        .filter((studio: Record<string, any>) => studio.name)
+        .map((studio: Record<string, any>) => ({ name: String(studio.name), siteUrl: String(studio.siteUrl || "") })),
+      staff: (Array.isArray(matched.staff?.edges) ? matched.staff.edges : [])
+        .filter((edge: Record<string, any>) => edge.node?.name?.full)
+        .slice(0, 6)
+        .map((edge: Record<string, any>) => ({ name: String(edge.node.name.full), role: String(edge.role || "") })),
+      nextEpisode: typeof matched.nextAiringEpisode?.episode === "number" ? matched.nextAiringEpisode.episode : null,
+      nextAirAt: typeof matched.nextAiringEpisode?.airingAt === "number" ? matched.nextAiringEpisode.airingAt : null,
+    };
+  } catch (error) {
+    console.error("Unable to fetch AniList production data", error);
+    return empty;
+  }
 }
 
 export async function getAnimeTrailer(anime: Anime): Promise<AnimeTrailer | null> {
