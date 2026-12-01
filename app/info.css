@@ -9,8 +9,8 @@
 .info-content .info-lead{font-size:18px;line-height:1.9;color:#dedbe7;margin:0 0 34px}
 .info-content .info-updated{margin-top:42px;font-size:12px;color:#aaa7b8}
 .info-content .info-note{padding:14px 17px;border-left:3px solid var(--orange);background:#23212e;color:#d0ccda;font-size:13px}
-.guide-callout{margin:34px 0;padding:23px 26px;background:#f1efff;border:1px solid #e5e1ff;border-radius:5px}
-.guide-callout strong{font-size:16px}
+.guide-callout{margin:34px 0;padding:23px 26px;background:#1b1b2a;border:1px solid #3a3949;border-radius:5px}
+.guide-callout strong{font-size:16px;color:#b4aaff}
 .guide-callout ul{margin:12px 0 0;padding-left:22px}
 .guide-callout li{font-size:14px}
 .contact-card{margin:28px 0;padding:20px 24px;background:#191a26;border:1px solid #343545;border-radius:5px}
