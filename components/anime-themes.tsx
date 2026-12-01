@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { AnimeTheme } from "@/lib/bangumi";
 
 const query = `query FindAnimeThemes($search: String!, $first: Int!) { search(search: $search, first: $first) { anime { id title { romaji english native } year slug siteUrl animethemes(first: 100) { id slug type sequence song { title { romaji native } performances(first: 20) { artist { name { main native } } } } animethemeentries(first: 20) { videos(first: 20) { nodes { link mimetype resolution } } } } } } }`;
@@ -9,9 +9,18 @@ function normalizeTitle(value: string) {
   return value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 
-export function AnimeThemes({ title, alternateTitle, year }: { title: string; alternateTitle: string; year: number | null }) {
+export function AnimeThemes({ title, alternateTitle, year, coverImage }: { title: string; alternateTitle: string; year: number | null; coverImage: string }) {
   const [themes, setThemes] = useState<AnimeTheme[]>([]);
   const [loading, setLoading] = useState(true);
+  const [framePosters, setFramePosters] = useState<Record<string, string>>({});
+  const capturedFrames = useRef(new Set<string>());
+  const posterUrls = useRef(new Set<string>());
+
+  useEffect(() => {
+    return () => {
+      posterUrls.current.forEach(url => URL.revokeObjectURL(url));
+    };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -74,6 +83,37 @@ export function AnimeThemes({ title, alternateTitle, year }: { title: string; al
     return () => controller.abort();
   }, [title, alternateTitle, year]);
 
+  function captureFrame(video: HTMLVideoElement, themeId: string) {
+    if (capturedFrames.current.has(themeId)) return;
+    if (!video.videoWidth || !video.videoHeight) return;
+    try {
+      const canvas = document.createElement("canvas");
+      const maxWidth = 960;
+      const scale = Math.min(1, maxWidth / video.videoWidth);
+      canvas.width = Math.round(video.videoWidth * scale);
+      canvas.height = Math.round(video.videoHeight * scale);
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const posterUrl = URL.createObjectURL(blob);
+        capturedFrames.current.add(themeId);
+        posterUrls.current.add(posterUrl);
+        setFramePosters(current => {
+          if (current[themeId]) {
+            URL.revokeObjectURL(current[themeId]);
+            posterUrls.current.delete(current[themeId]);
+          }
+          return { ...current, [themeId]: posterUrl };
+        });
+        video.currentTime = 0;
+      }, "image/jpeg", 0.82);
+    } catch {
+      // Cross-origin video sources may reject canvas capture; the cover remains as fallback.
+    }
+  }
+
   const hasOpening = themes.some(theme => theme.label.startsWith("OP"));
   const hasEnding = themes.some(theme => theme.label.startsWith("ED"));
   const searchUrl = (kind: "OP" | "ED") => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${title} anime ${kind === "OP" ? "opening" : "ending"} theme`)}`;
@@ -87,7 +127,21 @@ export function AnimeThemes({ title, alternateTitle, year }: { title: string; al
           <h3>{theme.title}</h3>
           {theme.artists.length > 0 && <p>{theme.artists.join("、")}</p>}
         </div>
-        {theme.videoUrl && <video className="anime-theme-video" controls preload="none" playsInline aria-label={`${theme.label}：${theme.title}`}>
+        {theme.videoUrl && <video
+          className="anime-theme-video"
+          poster={framePosters[theme.id] || coverImage || undefined}
+          controls
+          preload="metadata"
+          playsInline
+          aria-label={`${theme.label}：${theme.title}`}
+          onLoadedMetadata={event => {
+            const video = event.currentTarget;
+            if (Number.isFinite(video.duration) && video.duration > 0) {
+              video.currentTime = Math.min(2, Math.max(0.25, video.duration * 0.1));
+            }
+          }}
+          onSeeked={event => captureFrame(event.currentTarget, theme.id)}
+        >
           <source src={theme.videoUrl} type={theme.videoType}/>
           您的瀏覽器不支援影片播放。
         </video>}
