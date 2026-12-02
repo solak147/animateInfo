@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { AnimeTheme } from "@/lib/bangumi";
 
 const query = `query FindAnimeThemes($search: String!, $first: Int!) { search(search: $search, first: $first) { anime { id title { romaji english native } year slug siteUrl animethemes(first: 100) { id slug type sequence song { title { romaji native } performances(first: 20) { artist { name { main native } } } } animethemeentries(first: 20) { videos(first: 20) { nodes { link mimetype resolution } } } } } } }`;
@@ -9,27 +9,17 @@ function normalizeTitle(value: string) {
   return value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 
+function warmVideo(video: HTMLVideoElement) {
+  if (video.preload !== "auto") {
+    video.preload = "auto";
+    video.load();
+  }
+}
+
 export function AnimeThemes({ title, alternateTitle, year }: { title: string; alternateTitle: string; year: number | null }) {
   const [themes, setThemes] = useState<AnimeTheme[]>([]);
   const [loading, setLoading] = useState(true);
-  const [framePosters, setFramePosters] = useState<Record<string, string>>({});
   const [selectedVideos, setSelectedVideos] = useState<Record<string, string>>({});
-  const capturedFrames = useRef(new Set<string>());
-  const pendingFrames = useRef(new Set<string>());
-  const posterUrls = useRef(new Set<string>());
-  const captureVideos = useRef(new Set<HTMLVideoElement>());
-
-  useEffect(() => {
-    return () => {
-      posterUrls.current.forEach(url => URL.revokeObjectURL(url));
-      captureVideos.current.forEach(video => {
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
-        video.remove();
-      });
-    };
-  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -96,71 +86,6 @@ export function AnimeThemes({ title, alternateTitle, year }: { title: string; al
     return () => controller.abort();
   }, [title, alternateTitle, year]);
 
-  function captureFrame(video: HTMLVideoElement, themeId: string) {
-    if (capturedFrames.current.has(themeId) || pendingFrames.current.has(themeId)) return;
-    const source = video.currentSrc || video.src;
-    if (!source) return;
-    pendingFrames.current.add(themeId);
-
-    const frameVideo = document.createElement("video");
-    frameVideo.preload = "auto";
-    frameVideo.muted = true;
-    frameVideo.playsInline = true;
-    frameVideo.tabIndex = -1;
-    frameVideo.setAttribute("aria-hidden", "true");
-    frameVideo.style.cssText = "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-2px;top:-2px";
-    captureVideos.current.add(frameVideo);
-    document.body.appendChild(frameVideo);
-
-    const cleanup = () => {
-      frameVideo.removeEventListener("loadeddata", savePreview);
-      frameVideo.removeEventListener("error", cleanup);
-      frameVideo.pause();
-      frameVideo.removeAttribute("src");
-      frameVideo.load();
-      frameVideo.remove();
-      captureVideos.current.delete(frameVideo);
-      pendingFrames.current.delete(themeId);
-    };
-    const savePreview = () => {
-      try {
-        const canvas = document.createElement("canvas");
-        const scale = Math.min(1, 960 / frameVideo.videoWidth);
-        canvas.width = Math.round(frameVideo.videoWidth * scale);
-        canvas.height = Math.round(frameVideo.videoHeight * scale);
-        const context = canvas.getContext("2d");
-        if (!context || !canvas.width || !canvas.height) {
-          cleanup();
-          return;
-        }
-        context.drawImage(frameVideo, 0, 0, canvas.width, canvas.height);
-        canvas.toBlob(blob => {
-          if (!blob) {
-            cleanup();
-            return;
-          }
-          const posterUrl = URL.createObjectURL(blob);
-          capturedFrames.current.add(themeId);
-          posterUrls.current.add(posterUrl);
-          setFramePosters(current => {
-            if (current[themeId]) {
-              URL.revokeObjectURL(current[themeId]);
-              posterUrls.current.delete(current[themeId]);
-            }
-            return { ...current, [themeId]: posterUrl };
-          });
-          cleanup();
-        }, "image/jpeg", 0.82);
-      } catch {
-        cleanup();
-      }
-    };
-    frameVideo.addEventListener("loadeddata", savePreview);
-    frameVideo.addEventListener("error", cleanup);
-    frameVideo.src = `/api/video-preview?url=${encodeURIComponent(source)}`;
-    frameVideo.load();
-  }
-
   const hasOpening = themes.some(theme => theme.label.startsWith("OP"));
   const hasEnding = themes.some(theme => theme.label.startsWith("ED"));
   const searchUrl = (kind: "OP" | "ED") => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${title} anime ${kind === "OP" ? "opening" : "ending"} theme`)}`;
@@ -180,12 +105,12 @@ export function AnimeThemes({ title, alternateTitle, year }: { title: string; al
         {selectedVideo && <video
           key={`${theme.id}-${selectedVideo.url}`}
           className="anime-theme-video"
-          poster={framePosters[theme.id]}
           controls
           preload="metadata"
           playsInline
           aria-label={`${theme.label}：${theme.title}`}
-          onLoadedMetadata={event => captureFrame(event.currentTarget, theme.id)}
+          onPointerEnter={event => warmVideo(event.currentTarget)}
+          onFocus={event => warmVideo(event.currentTarget)}
           src={selectedVideo.url}
         >
           您的瀏覽器不支援影片播放。
