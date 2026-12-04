@@ -57,7 +57,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
               <div className="art-orbit orbit-one"/>
               <div className="art-orbit orbit-two"/>
               <div className="art-sun"/>
-              <div className="art-label"><small>SEASON PICK</small><strong>{featured?.title || "本季焦點作品"}</strong><span>今季必看推薦　✦</span></div>
+              <div className="art-label"><small>SEASON DATA</small><strong>{featured?.title || "本季作品資料"}</strong><span>依資料來源列出　✦</span></div>
               {anime.slice(0, 4).map((item, index) => <div className={`float-poster poster-${index + 1}`} key={item.id}><img src={item.coverImage} alt={item.title}/></div>)}
               <div className="spark spark-a">✳</div>
               <div className="spark spark-b">✦</div>
