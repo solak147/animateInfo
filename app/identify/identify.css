@@ -1,0 +1,58 @@
+.identify-hero{padding:64px 24px 38px;text-align:center;background:radial-gradient(ellipse at 50% 0,#272343,#19182a 65%);color:#f1eff8}
+.identify-hero .eyebrow{justify-content:center;color:#b5aaff}
+.identify-hero h1{font-size:clamp(38px,6vw,62px);line-height:1.2;letter-spacing:-2px;margin:18px 0 12px}
+.identify-hero h1 em{font-style:normal;color:#a89cff}
+.identify-hero>p{max-width:500px;margin:0 auto;color:#b6b3c5;font-size:13px;line-height:1.8}
+.finder-shell{padding:8px 20px 76px;background:#19182a}
+.finder-chat{width:min(100%,720px);margin:0 auto;background:#151621;border:1px solid #343346;border-radius:12px;overflow:hidden;box-shadow:0 24px 70px #08081150}
+.finder-chat-head{height:70px;padding:0 22px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #30303e}
+.finder-avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#292542;color:#b7adff;font-size:18px}
+.finder-chat-head strong,.finder-chat-head small{display:block}
+.finder-chat-head strong{font-size:13px}
+.finder-chat-head small{margin-top:5px;color:#a7a4b5;font-size:10px}
+.finder-chat-head small i{display:inline-block;width:6px;height:6px;background:#75d39c;border-radius:50%;margin-right:5px}
+.finder-pinned-preview{display:flex;align-items:center;gap:12px;padding:10px 18px;background:#1b1b2a;border-bottom:1px solid #30303e}
+.finder-pinned-preview img{display:block;flex:none;width:110px;height:76px;object-fit:contain;object-position:center;background:#11121a;border-radius:5px}
+.finder-pinned-preview div{min-width:0;display:grid;gap:5px}
+.finder-pinned-preview strong{font-size:10px;color:#ddd9ec}
+.finder-pinned-preview span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a7a4b5;font-size:9px}
+.finder-messages{min-height:290px;max-height:620px;overflow:auto;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.finder-message{max-width:82%;padding:13px 15px;border-radius:4px 13px 13px 13px;font-size:12px;line-height:1.8}
+.finder-bot-message{background:#242434;color:#e5e2ef}
+.finder-loading span{margin-left:8px;color:#b2a8ff;animation:finder-dots 1s infinite}
+@keyframes finder-dots{50%{opacity:.25}}
+.finder-error{background:#482a32;color:#ffc2c8}
+.finder-result{width:min(100%,480px);padding:17px;background:#1d1d2b;border:1px solid #39384c;border-radius:8px;color:#f1eff8}
+.finder-result-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9px;color:#b7b2c8}
+.finder-result-heading strong{color:#b4aaff}
+.finder-result h2{font-size:20px;line-height:1.5;margin:12px 0 2px}
+.finder-alt-title{font-size:10px;color:#aaa7b8;margin:0 0 14px}
+.finder-result-meta{display:flex;gap:20px;margin:13px 0 15px}
+.finder-result-meta span{display:grid;gap:4px;color:#a9a6b8;font-size:9px}
+.finder-result-meta strong{color:#f0edf8;font-size:12px}
+.finder-video{display:block;width:100%;max-height:280px;background:#090a10;border-radius:5px}
+.finder-source{font-size:9px;color:#9290a3;margin:10px 0 0}
+.finder-composer{min-height:62px;padding:10px 14px;display:flex;align-items:center;gap:11px;background:#1c1c2a;border-top:1px solid #30303e}
+.finder-composer.is-dragging{background:#282442;outline:1px dashed #a094ff;outline-offset:-5px}
+.finder-attach,.finder-send{border:0;border-radius:5px;cursor:pointer;font:inherit}
+.finder-attach{width:34px;height:34px;background:#29283a;color:#c1baff;font-size:22px}
+.finder-prompt{flex:1;min-width:0;color:#a9a6b8;font-size:10px;line-height:1.5}
+.finder-send{padding:10px 17px;background:#7162dc;color:#fff;font-size:10px;font-weight:700}
+.finder-send:disabled{background:#393747;color:#8f8c9b;cursor:not-allowed}
+.finder-disclaimer{max-width:720px;margin:12px auto 0;color:#9290a3;font-size:9px;line-height:1.7;text-align:center}
+.finder-shell-embedded{padding:0;background:transparent}
+.finder-shell-embedded .finder-chat{width:100%;margin:0}
+.finder-shell-embedded .finder-messages{height:min(440px,calc(100dvh - 310px));min-height:180px;max-height:440px}
+.finder-shell-embedded.has-pinned-preview .finder-messages{height:min(340px,calc(100dvh - 410px));min-height:140px}
+.finder-shell-embedded .finder-user-message img{height:220px;max-height:220px}
+.finder-shell-embedded .finder-disclaimer{padding:0 12px 10px;margin:0}
+.finder-minimize{margin-left:auto;width:32px;height:32px;border:0;border-radius:5px;background:#29283a;color:#c1baff;font-size:22px;line-height:1;cursor:pointer}
+.finder-widget{position:relative;z-index:30}
+.finder-widget-panel{display:none;position:fixed;right:24px;bottom:86px;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 110px);overflow:hidden;border-radius:12px}
+.finder-widget-panel.is-open{display:block}
+.finder-widget-panel .finder-chat{max-height:calc(100dvh - 110px)}
+.finder-widget-launcher{position:fixed;z-index:31;right:24px;bottom:24px;display:flex;align-items:center;gap:9px;padding:13px 18px;border:1px solid #a99eff;border-radius:30px;background:#7162dc;color:#fff;box-shadow:0 8px 26px #07071070;font:700 12px 'Noto Sans TC',sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.finder-widget-launcher:hover{transform:translateY(-2px);background:#8173ee}
+.finder-widget-launcher>span:first-child{font-size:17px}
+@media(max-width:600px){.identify-hero{padding:49px 20px 30px}.identify-hero h1{letter-spacing:-1px}.finder-shell{padding:8px 12px 54px}.finder-chat-head{height:62px;padding:0 15px}.finder-messages{min-height:260px;padding:18px 14px}.finder-message{max-width:92%}.finder-result{padding:14px}.finder-composer{padding:9px;gap:8px}.finder-send{padding:10px 12px}.finder-prompt{font-size:9px}}
+@media(max-width:600px){.finder-widget-panel{right:10px;bottom:76px;width:calc(100vw - 20px);max-height:calc(100dvh - 90px)}.finder-widget-panel .finder-chat{max-height:calc(100dvh - 90px)}.finder-shell-embedded .finder-messages{height:min(440px,calc(100dvh - 270px));min-height:150px}.finder-shell-embedded.has-pinned-preview .finder-messages{height:min(340px,calc(100dvh - 370px));min-height:120px}.finder-widget-launcher{right:14px;bottom:14px;padding:11px 15px}}

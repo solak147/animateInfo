@@ -4,7 +4,9 @@ import { AnimeGrid } from "@/components/anime-grid";
 import { HeaderSearch } from "@/components/header-search";
 import { WeeklySchedule } from "@/components/weekly-schedule";
 import { SiteFooter } from "@/components/site-footer";
+import { AnimeFinderWidget } from "@/components/anime-finder-widget";
 import type { Metadata } from "next";
+import "./identify/identify.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -94,6 +96,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         </>
       )}
       <div id="about"><SiteFooter/></div>
+      <AnimeFinderWidget />
     </main>
   );
 }

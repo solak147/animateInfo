@@ -9,6 +9,7 @@ export function SiteFooter({ note }: { note?: string }) {
         <p>以季度、播出日與作品資料，協助動畫觀眾找到下一部想看的作品。</p>
       </div>
       <nav className="site-footer-links" aria-label="網站資訊">
+        <Link href="/identify">截圖搜番</Link>
         <Link href="/guide">追番指南</Link>
         <Link href="/about">關於本站</Link>
         <Link href="/contact">聯絡我們</Link>
