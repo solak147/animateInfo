@@ -28,6 +28,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
           <a href="#schedule">本週播放表</a>
           <Link href="/seasons">歷年新番</Link>
           <Link href="/guide">追番指南</Link>
+          <Link href="/voice-game">台詞模仿</Link>
           <Link href="/about">關於本站</Link>
         </nav>
         <HeaderSearch initialQuery={query}/>
