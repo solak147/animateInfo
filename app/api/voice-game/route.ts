@@ -37,7 +37,7 @@ export async function GET() {
     const audioUrl = Array.isArray(audio) ? audio[0]?.src : audio?.src;
     const transcription = row?.transcription;
 
-    if (!audioUrl || !transcription) {
+    if (!audioUrl || !transcription?.trim()) {
       return NextResponse.json({ error: "這次沒有取得可用題目，請再抽一次。" }, { status: 502 });
     }
 
