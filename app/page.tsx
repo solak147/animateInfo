@@ -25,6 +25,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         <Link className="brand" href="/"><span className="brand-mark">✦</span> 新番雷達</Link>
         <nav>
           <a href="#season">本季新番</a>
+          <Link href="/movies">動畫電影</Link>
           <a href="#schedule">本週播放表</a>
           <Link href="/seasons">歷年新番</Link>
           <Link href="/guide">追番指南</Link>

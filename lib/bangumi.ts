@@ -38,6 +38,11 @@ export type AniListInfo = {
 
 type BangumiSubject = Record<string, any>;
 
+export function isMovieFormat(format: string): boolean {
+  const normalized = format.replace(/[\s_-]/g, "").toLocaleLowerCase();
+  return ["剧场版", "劇場版", "movie"].includes(normalized);
+}
+
 const seasonMonths: Record<string, number[]> = { WINTER: [1, 2, 3], SPRING: [4, 5, 6], SUMMER: [7, 8, 9], FALL: [10, 11, 12] };
 
 function currentSeason(): { season: string; year: number } {
@@ -158,6 +163,26 @@ export async function getSeasonAnime(year?: number, season?: string): Promise<An
       .map(subject => mapSubject(subject, selectedSeason, selectedYear));
   } catch (error) {
     console.error("Unable to fetch Bangumi season anime", error);
+    return [];
+  }
+}
+
+export async function getMovieAnime(year?: number): Promise<Anime[]> {
+  const current = currentSeason();
+  const selectedYear = year ?? current.year;
+  if (!Number.isInteger(selectedYear) || selectedYear < 1960 || selectedYear > current.year) return [];
+  try {
+    const params = new URLSearchParams({ type: "2", year: String(selectedYear), sort: "rank", limit: "100", offset: "0" });
+    const response = await request(`/subjects?${params}`, 86400);
+    if (!response.ok) throw new Error(`Bangumi returned ${response.status}`);
+    const result = await response.json();
+    const rows: BangumiSubject[] = Array.isArray(result.data) ? result.data : [];
+    return rows
+      .filter(subject => subject?.id && isMovieFormat(subject.platform || ""))
+      .sort((a, b) => (b.rating?.score || 0) - (a.rating?.score || 0))
+      .map(subject => mapSubject(subject, "", selectedYear));
+  } catch (error) {
+    console.error("Unable to fetch Bangumi movie anime", error);
     return [];
   }
 }
