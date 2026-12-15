@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   return <main className="info-page">
-    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">✦</span> 新番雷達</Link><nav><Link href="/">首頁</Link><Link href="/about">關於本站</Link><Link href="/privacy">隱私權政策</Link></nav><Link className="nav-cta" href="/seasons">瀏覽新番 <span>↗</span></Link></header>
+    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">✦</span> 新番雷達</Link><nav><Link href="/">首頁</Link><Link href="/movies">動畫電影</Link><Link href="/seasons">歷年新番</Link></nav><Link className="nav-cta" href="/seasons">瀏覽新番 <span>↗</span></Link></header>
     <article className="info-content contact-content">
       <div className="eyebrow dark-eyebrow"><span className="pulse"/> CONTACT</div>
       <h1>聯絡我們</h1>

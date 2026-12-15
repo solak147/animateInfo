@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return <main className="info-page">
-    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">✦</span> 新番雷達</Link><nav><Link href="/">首頁</Link><Link href="/seasons">歷年新番</Link><Link href="/guide">追番指南</Link></nav><Link className="nav-cta" href="/contact">聯絡我們 <span>↗</span></Link></header>
+    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">✦</span> 新番雷達</Link><nav><Link href="/">首頁</Link><Link href="/movies">動畫電影</Link><Link href="/seasons">歷年新番</Link></nav><Link className="nav-cta" href="/contact">聯絡我們 <span>↗</span></Link></header>
     <article className="info-content">
       <div className="eyebrow dark-eyebrow"><span className="pulse"/> ABOUT THIS SITE</div>
       <h1>關於新番雷達</h1>

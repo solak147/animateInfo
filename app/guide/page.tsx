@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function GuidePage() {
   return <main className="info-page">
-    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">✦</span> 新番雷達</Link><nav><Link href="/">首頁</Link><Link href="/seasons">歷年新番</Link><Link href="/about">關於本站</Link></nav><Link className="nav-cta" href="/seasons">瀏覽季度 <span>↗</span></Link></header>
+    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">✦</span> 新番雷達</Link><nav><Link href="/">首頁</Link><Link href="/movies">動畫電影</Link><Link href="/seasons">歷年新番</Link></nav><Link className="nav-cta" href="/seasons">瀏覽季度 <span>↗</span></Link></header>
     <article className="info-content guide-content">
       <div className="eyebrow dark-eyebrow"><span className="pulse"/> THE WATCHLIST</div>
       <h1>追番指南：挑到適合自己的作品</h1>

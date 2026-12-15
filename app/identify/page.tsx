@@ -15,7 +15,7 @@ export default function IdentifyPage() {
     <main className="info-page identify-page">
       <header className="topbar">
         <Link className="brand" href="/"><span className="brand-mark">✦</span> 新番雷達</Link>
-        <nav><Link href="/">首頁</Link><Link href="/seasons">歷年新番</Link><Link href="/guide">追番指南</Link></nav>
+        <nav><Link href="/">首頁</Link><Link href="/movies">動畫電影</Link><Link href="/seasons">歷年新番</Link></nav>
         <Link className="nav-cta" href="/">回到首頁 <span>↗</span></Link>
       </header>
       <section className="identify-hero">
