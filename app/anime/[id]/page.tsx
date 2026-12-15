@@ -115,7 +115,6 @@ export default async function AnimePage({ params }: Props) {
             {comments.length ? <div className="review-list">{comments.map(comment => <article className="review-card" key={comment.id}>
               <div className="review-meta"><strong>{comment.author}</strong>{comment.score !== null && <span>★ {comment.score}</span>}</div>
               <p className="review-content">{comment.content}</p>
-              <a href={comment.url} target="_blank" rel="noreferrer">在 Bangumi 查看吐槽 ↗</a>
             </article>)}</div> : <div className="reviews-empty"><p>目前無法載入吐槽，或這部作品尚無公開吐槽。</p><a href={`${anime.siteUrl}/comments`} target="_blank" rel="noreferrer">到 Bangumi 查看或發表吐槽 ↗</a></div>}
           </section>
         </div>
