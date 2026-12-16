@@ -50,6 +50,17 @@ function getSignalLevel(samples: Uint8Array) {
   return Math.min(1, Math.sqrt(sum / samples.length) * 5);
 }
 
+function getMicrophoneSignalLevel(samples: Uint8Array) {
+  let sum = 0;
+  for (const sample of samples) {
+    const amplitude = (sample - 128) / 128;
+    sum += amplitude * amplitude;
+  }
+  // Browser noise suppression and automatic gain control can make speech much
+  // quieter than the reference track. Boost it before drawing the voice bars.
+  return Math.min(1, Math.sqrt(sum / samples.length) * 14);
+}
+
 function getSimilarity(answer: string, expected: string) {
   const clean = (value: string) => Array.from(
     value.normalize("NFKC").toLowerCase().replace(/[\s。、！？!?.,，．「」『』（）()]/g, ""),
@@ -366,13 +377,19 @@ export function VoiceGame() {
         analyser.getByteTimeDomainData(samples);
         const progress = Math.min(1, (performance.now() - startedAt) / (captureDuration * 1000));
         const voiceIndex = Math.min(WAVEFORM_BARS - 1, Math.floor(progress * WAVEFORM_BARS));
-        const level = getSignalLevel(samples);
+        const level = getMicrophoneSignalLevel(samples);
         setView((current) => {
           const voiceWaveform = current.voiceWaveform.slice();
           const firstIndex = previousIndex < 0 ? voiceIndex : previousIndex + 1;
           for (let index = firstIndex; index <= voiceIndex; index += 1) {
             voiceWaveform[index] = Math.max(voiceWaveform[index], level > 0.035 ? level : 0);
           }
+          // Keep sampling the active bar until the cursor moves on. Sampling
+          // only when entering a bar can miss speech that starts a moment later.
+          voiceWaveform[voiceIndex] = Math.max(
+            voiceWaveform[voiceIndex],
+            level > 0.035 ? level : 0,
+          );
           return { ...current, micProgress: progress, voiceWaveform };
         });
         previousIndex = voiceIndex;

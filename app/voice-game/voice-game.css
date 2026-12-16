@@ -1,6 +1,6 @@
-.voice-game-page{min-height:100vh;background:#1c1c32;color:#242239}
+.voice-game-page{min-height:100vh;background:linear-gradient(#11152a55,#11152a66),url('/images/voice-game-background.png') center center/cover fixed;color:#242239}
 .voice-game{width:min(100%,760px);margin:0 auto;padding:12px}
-.voice-game-engine{width:100%;height:auto;aspect-ratio:720/860;overflow:hidden;border:1px solid #39384f;border-radius:14px;background:#1c1c32}
+.voice-game-engine{width:100%;height:auto;aspect-ratio:720/860;overflow:hidden;border:1px solid #39384f;border-radius:14px;background:transparent}
 .voice-game-engine canvas{display:block;width:100%!important;height:100%!important}
 .voice-game-engine{position:relative}
 .voice-game-presenter{position:absolute;z-index:2;top:73.1%;left:42.9%;width:15.4%;height:28.6%;overflow:hidden;pointer-events:none;animation:presenter-bob 1.8s ease-in-out infinite alternate;transform-origin:50% 100%}
@@ -79,7 +79,7 @@
 .voice-game-waveform-cursor{position:absolute;z-index:3;top:2px;bottom:2px;width:2px;transform:translateX(-1px);background:#ff344f;box-shadow:0 0 7px #ff234f;transition:left .12s linear}
 .voice-game-meter>small{color:#aaa7bd;font-size:8px}
 .voice-game-award{display:grid;grid-template-columns:minmax(210px,.85fr) minmax(0,1.15fr);gap:18px;margin-top:20px;padding:13px;border:1px solid #e8e3f6;border-radius:10px;background:#faf9ff;animation:award-enter .45s cubic-bezier(.2,.8,.2,1) both}
-.voice-game-award-stage{position:relative;display:flex;min-height:214px;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;border-radius:8px;background:radial-gradient(ellipse at 50% 30%,#fff5cf 0,#f6efff 56%,#ebe5ff 100%)}
+.voice-game-award-stage{position:relative;display:flex;min-height:214px;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;border-radius:8px;background:linear-gradient(180deg,#11152a22 0%,#11152a00 46%,#11152a88 100%),url('/images/voice-game-award-background.png') center 48%/cover,radial-gradient(ellipse at 50% 30%,#fff5cf 0,#f6efff 56%,#ebe5ff 100%)}
 .voice-game-award-stage:before{position:absolute;top:-46px;left:50%;width:200px;height:220px;transform:translateX(-50%);background:linear-gradient(180deg,#fff8cf99,transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);content:""}
 .voice-game-award-spark{position:absolute;color:#d4a842;animation:sparkle 1.5s ease-in-out infinite alternate}
 .spark-one{top:29px;left:22%}
@@ -130,12 +130,12 @@
 .voice-game-footer small{flex-basis:100%}
 @media(max-width:600px){.voice-game{padding:39px 13px 27px}.voice-game-intro{margin-bottom:23px}.voice-game-intro h1{letter-spacing:-1px}.voice-game-card{padding:17px 14px}.voice-game-art{width:66px;height:66px}.voice-game-art>span{font-size:34px}.voice-game-player{gap:12px;padding:18px 0 15px}.voice-game-award{grid-template-columns:1fr;gap:10px}.voice-game-award-stage{min-height:200px}.voice-game-award-details{align-items:center;text-align:center}.voice-game-recognized{margin-bottom:8px}.voice-game-transcription{text-align:left}}
 
-.voice-game-page{background:var(--paper);color:var(--ink)}
-.voice-game-kicker,.voice-game-intro h1 em,.voice-game-audio>a:hover{color:var(--purple)}
-.voice-game-intro>p,.voice-game-round small,.voice-game-instructions,.voice-game-note,.voice-game-footer,.voice-game-source-note{color:var(--muted)}
+.voice-game-page{color:var(--ink)}
+.voice-game-kicker,.voice-game-intro h1 em,.voice-game-audio>a:hover{color:#c8c0ff}
+.voice-game-intro>p,.voice-game-round small,.voice-game-instructions,.voice-game-note,.voice-game-footer,.voice-game-source-note{color:#c2bfd0}
 .voice-game-card{border-color:#39384f;background:#1c1c32;color:#f5f3ff}
 .voice-game-card-head{border-bottom-color:#39384f}
-.voice-game-round small,.voice-game-label,.voice-game-audio>a,.voice-game-source-note{color:#aaa7bd}
+.voice-game-round small,.voice-game-label,.voice-game-audio>a,.voice-game-source-note{color:#c2bfd0}
 .voice-game-round>span{background:#302c4d}
 .voice-game-instructions{background:#29283e;color:#c2bfd0}
 .voice-game-mic{background:#353052;color:#d0caff}
@@ -155,13 +155,14 @@
 .voice-game-submit span{margin-left:7px}
 .voice-game-submit span:first-child{margin-left:0;margin-right:7px;color:#ffd9a1}
 .voice-game-submit:disabled{background:#e5e3eb;color:#9291a1}
-.voice-game-meter{border-color:#444159;background:#29283e;color:#c2bfd0}
+.voice-game-meter{border-color:#57546d;background:#29283e;color:#e0deea}
+.voice-game-meter>small{color:#d1cedd;font-size:9px}
 .voice-game-meter-heading span:first-child{color:var(--orange)}
 .voice-game-waveform{border-color:#45dfe6}
 .voice-game-reference-bars i{background:linear-gradient(180deg,#416aff 0%,#62e7f2 50%,#416aff 100%)}
 .voice-game-voice-bars i{background:linear-gradient(180deg,#ff9a54 0%,#ff4e7a 50%,#ff9a54 100%)}
 .voice-game-award{border-color:#39384f;background:#27263d;animation:award-enter .45s cubic-bezier(.2,.8,.2,1) both,award-glow 1.2s .15s ease-out both}
-.voice-game-award-stage{background:radial-gradient(ellipse at 50% 30%,#45405c 0,#34314e 58%,#29263f 100%)}
+.voice-game-award-stage{background:linear-gradient(180deg,#11152a22 0%,#11152a00 46%,#11152a88 100%),url('/images/voice-game-award-background.png') center 48%/cover,radial-gradient(ellipse at 50% 30%,#45405c 0,#34314e 58%,#29263f 100%)}
 .voice-game-award-stage:after{position:absolute;z-index:0;bottom:36px;left:50%;width:26px;height:26px;transform:translateX(-50%);border:1px solid #fff9;border-radius:50%;content:"";animation:podium-ripple .8s .2s ease-out both}
 .voice-game-confetti{position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none}
 .voice-game-confetti i{position:absolute;top:-12px;width:6px;height:10px;border-radius:2px;background:var(--orange);animation:confetti-fall 1.25s ease-in both}
@@ -193,11 +194,11 @@
 .voice-game-score-value{color:#c4baff}
 .voice-game-recognized{color:#c2bfd0}
 .voice-game-answer-toggle{background:#302e48}
-.voice-game-answer-toggle span,.voice-game-footer a{color:var(--purple)}
+.voice-game-answer-toggle span,.voice-game-footer a{color:#c8c0ff}
 .voice-game-transcription{background:#393550;color:#f5f3ff}
-.voice-game-setup-hint{color:var(--muted);font-size:10px}
+.voice-game-setup-hint{color:#c2bfd0;font-size:11px}
 .voice-game-players-heading{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;font-size:12px}
-.voice-game-players-heading span{color:var(--muted);font-size:9px}
+.voice-game-players-heading span{color:#c2bfd0;font-size:10px}
 .voice-game-player-list{display:grid;gap:8px}
 .voice-game-player-row{display:flex;align-items:center;gap:10px}
 .voice-game-player-row>span{width:24px;color:var(--purple);font-size:10px;font-weight:800;text-align:center}
@@ -210,7 +211,7 @@
 .voice-game-round-setting{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding:14px 0;border-top:1px solid #39384f}
 .voice-game-round-setting strong,.voice-game-round-setting small{display:block}
 .voice-game-round-setting strong{font-size:11px}
-.voice-game-round-setting small{margin-top:5px;color:var(--muted);font-size:9px}
+.voice-game-round-setting small{margin-top:5px;color:#c2bfd0;font-size:10px}
 .voice-game-round-setting select{padding:8px 10px;border:1px solid #49475d;border-radius:7px;background:#29283e;color:#f5f3ff;font:inherit;font-size:10px}
 .voice-game-start{display:flex;width:100%;min-height:43px;align-items:center;justify-content:center;gap:10px;margin-top:9px;border:0;border-radius:7px;background:var(--purple);color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:transform .2s,background .2s}
 .voice-game-start:hover{transform:translateY(-2px);background:var(--orange)}
@@ -225,7 +226,7 @@
 .voice-game-finished-icon{margin:8px 0 12px;font-size:38px}
 .voice-game-finished .voice-game-label{margin-bottom:5px}
 .voice-game-finished h2{margin:0;font-size:25px}
-.voice-game-finished>p{margin:7px 0 17px;color:var(--muted);font-size:10px}
+.voice-game-finished>p{margin:7px 0 17px;color:#c2bfd0;font-size:11px}
 .voice-game-leaderboard{max-width:430px;margin:0 auto 17px;padding:0;list-style:none;text-align:left}
 .voice-game-leaderboard li{display:flex;align-items:center;gap:12px;margin-top:7px;padding:12px;border:1px solid #39384f;border-radius:8px;background:#25253a}
 .voice-game-leaderboard li.is-winner{border-color:#a88b53;background:#373247}

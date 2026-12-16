@@ -120,6 +120,10 @@ export const VoiceGameEngine = forwardRef<VoiceGameEngineHandle, VoiceGameEngine
             super("voice-game");
           }
 
+          preload() {
+            this.load.image("award-background", "/images/voice-game-award-background.png");
+          }
+
           create() {
             sceneRef.current = this;
             this.setView(propsRef.current.initialState);
@@ -172,16 +176,22 @@ export const VoiceGameEngine = forwardRef<VoiceGameEngineHandle, VoiceGameEngine
             this.state = state;
             this.answerDialog = null;
             this.children.removeAll(true);
-            this.cameras.main.setBackgroundColor("#1c1c32");
             if (state.phase === "setup") this.renderSetup();
             if (state.phase === "playing") this.renderPlaying();
             if (state.phase === "finished") this.renderFinished();
           }
 
           private text(x: number, y: number, value: string, size = 14, color = "#f5f3ff", style: Phaser.Types.GameObjects.Text.TextStyle = {}) {
+            const readableColor: Record<string, string> = {
+              "#aaa7bd": "#cbc8d9",
+              "#9997aa": "#c2bfd0",
+              "#8f8ca3": "#c2bfd0",
+              "#858297": "#c2bfd0",
+              "#bdb5ff": "#d1cbff",
+            };
             return this.add.text(x, y, value, {
               fontFamily: "Arial, sans-serif",
-              color,
+              color: readableColor[color.toLowerCase()] || color,
               fontSize: `${size}px`,
               ...style,
             });
@@ -283,7 +293,7 @@ export const VoiceGameEngine = forwardRef<VoiceGameEngineHandle, VoiceGameEngine
             });
             this.text(665, settingY + 20, "回合", 9, "#aaa7bd").setOrigin(1, 0.5);
 
-            const infoY = startY - 64;
+            const infoY = startY - 76;
             this.panel(50, infoY, 620, 42, 0x29283e, 0x39384f);
             this.text(360, infoY + 21, "輪流聽題　→　模仿台詞　→　查看文字相似度排行", 10, "#c2bfd0")
               .setOrigin(0.5);
@@ -348,9 +358,18 @@ export const VoiceGameEngine = forwardRef<VoiceGameEngineHandle, VoiceGameEngine
 
             if (state.score !== null) {
               this.panel(30, 668, 660, 160);
-              this.text(55, 686, "VOICE STAR", 9, "#bdb5ff", { fontStyle: "bold", letterSpacing: 2 });
-              this.text(55, 712, `${state.score} 分`, 30, "#ffe58a", { fontStyle: "bold" });
-              this.text(55, 753, state.score >= 85 ? "太厲害了，幾乎一模一樣！" : state.score >= 55 ? "不錯喔，再聽一次更接近！" : "再聽一次，抓住每個音節！", 11, "#c4baff", { fontStyle: "bold" });
+              const awardBackground = this.add.image(360, 748, "award-background");
+              const coverScale = Math.max(660 / awardBackground.width, 160 / awardBackground.height);
+              awardBackground.setDisplaySize(awardBackground.width * coverScale, awardBackground.height * coverScale);
+              const awardMaskShape = this.make.graphics({ x: 0, y: 0 });
+              awardMaskShape.fillRect(30, 668, 660, 160);
+              awardBackground.setMask(awardMaskShape.createGeometryMask());
+              awardMaskShape.setVisible(false);
+              this.add.rectangle(360, 748, 660, 160, 0x0b1028, 0.78).setOrigin(0.5);
+              const awardTextShadow = { shadow: { color: "#080b1a", blur: 4, offsetX: 1, offsetY: 2, fill: true } };
+              this.text(55, 686, "VOICE STAR", 9, "#f4eeff", { fontStyle: "bold", letterSpacing: 2, ...awardTextShadow });
+              this.text(55, 712, `${state.score} 分`, 30, "#ffe58a", { fontStyle: "bold", ...awardTextShadow });
+              this.text(55, 753, state.score >= 85 ? "太厲害了，幾乎一模一樣！" : state.score >= 55 ? "不錯喔，再聽一次更接近！" : "再聽一次，抓住每個音節！", 11, "#ffffff", { fontStyle: "bold", ...awardTextShadow });
               this.text(55, 780, `辨識：${state.answer || "未辨識到文字"}`, 10, "#c2bfd0", { wordWrap: { width: 300 } });
               this.button(207, 704, 95, 32, state.showAnswer ? "收起答案" : "看正解", () => {
                 propsRef.current.onToggleAnswer();
@@ -441,8 +460,8 @@ export const VoiceGameEngine = forwardRef<VoiceGameEngineHandle, VoiceGameEngine
             const bars = this.add.graphics();
             for (let index = 0; index < count; index += 1) {
               const x = left + 12 + index * ((width - 24) / count);
-              const refHeight = Math.max(3, Math.min(32, state.referenceWaveform[index] * 30));
-              const voiceHeight = Math.min(32, state.voiceWaveform[index] * 30);
+              const refHeight = Math.max(3, Math.min(32, Math.pow(state.referenceWaveform[index], 1.3) * 36));
+              const voiceHeight = Math.min(32, Math.pow(state.voiceWaveform[index], 1.3) * 36);
               bars.fillStyle(0x43c9f1, 0.22);
               bars.fillRoundedRect(x - 3.5, top + (height - refHeight - 5) / 2, 7, refHeight + 5, 4);
               bars.fillStyle(0x63e4ff, 0.92);
@@ -580,7 +599,7 @@ export const VoiceGameEngine = forwardRef<VoiceGameEngineHandle, VoiceGameEngine
           width: GAME_WIDTH,
           height: GAME_HEIGHT,
           parent: mountRef.current,
-          backgroundColor: "#1c1c32",
+          transparent: true,
           scale: {
             mode: Phaser.Scale.FIT,
             autoCenter: Phaser.Scale.CENTER_BOTH,
