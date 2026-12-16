@@ -62,7 +62,7 @@ export default async function AnimePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c") }}/>
       <header className="topbar">
         <Link className="brand" href="/"><span className="brand-mark">✦</span> 新番雷達</Link>
-        <nav><Link href="/#season">本季新番</Link><Link href="/movies">動畫電影</Link><Link href="/seasons">歷年新番</Link></nav>
+        <nav><Link href="/#season">本季新番</Link><Link href="/movies">動畫電影</Link><Link href="/news">動漫新聞</Link><Link href="/seasons">歷年新番</Link></nav>
         <Link className="nav-cta" href="/">回到首頁 <span>↗</span></Link>
       </header>
       <div className="detail-hero" style={anime.bannerImage ? { backgroundImage: `linear-gradient(90deg,rgba(16,18,38,.96),rgba(16,18,38,.65)),url(${anime.bannerImage})` } : undefined}>

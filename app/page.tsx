@@ -26,6 +26,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         <nav>
           <a href="#season">本季新番</a>
           <Link href="/movies">動畫電影</Link>
+          <Link href="/news">動漫新聞</Link>
           <a href="#schedule">本週播放表</a>
           <Link href="/seasons">歷年新番</Link>
           <Link href="/voice-game">台詞模仿</Link>
