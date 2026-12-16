@@ -99,6 +99,14 @@ export default async function AnimePage({ params }: Props) {
       </div>
       <div className="detail-body-layout">
         <div className="detail-main-content">
+          {aniListInfo.streamingEpisodes.length > 0 && <section className="streaming-section">
+            <div className="eyebrow dark-eyebrow"><span className="pulse"/> STREAMING PLATFORMS</div>
+            <h2>《{anime.title}》串流平台</h2>
+            <div className="streaming-links">{aniListInfo.streamingEpisodes.map((episode, index) => <a key={`${episode.url}-${index}`} href={episode.url} target="_blank" rel="noopener noreferrer">
+              <strong>{episode.site}</strong><span>{episode.title} ↗</span>
+            </a>)}</div>
+            <p className="streaming-source">觀看連結由 AniList 提供，實際可觀看地區依各平台規定為準。</p>
+          </section>}
           {trailer && <section className="trailer-section">
             <div className="eyebrow dark-eyebrow"><span className="pulse"/> ANIME TRAILER</div>
             <h2>《{anime.title}》動畫 PV</h2>

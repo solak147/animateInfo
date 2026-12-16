@@ -34,6 +34,7 @@ export type AniListInfo = {
   staff: { name: string; role: string }[];
   nextEpisode: number | null;
   nextAirAt: number | null;
+  streamingEpisodes: { title: string; site: string; url: string }[];
 };
 
 type BangumiSubject = Record<string, any>;
@@ -279,7 +280,7 @@ export async function getRelatedAnime(id: string): Promise<RelatedAnime[]> {
   }
 }
 
-const anilistQuery = `query FindAnimeDetails($search: String!) { Page(page: 1, perPage: 10) { media(search: $search, type: ANIME, sort: SEARCH_MATCH, isAdult: false) { id title { romaji english native } seasonYear trailer { site id } nextAiringEpisode { episode airingAt } studios(isMain: true) { nodes { name siteUrl } } staff(perPage: 8 sort: RELEVANCE) { edges { role node { name { full } } } } } } }`;
+const anilistQuery = `query FindAnimeDetails($search: String!) { Page(page: 1, perPage: 10) { media(search: $search, type: ANIME, sort: SEARCH_MATCH, isAdult: false) { id title { romaji english native } seasonYear trailer { site id } streamingEpisodes { title site url } nextAiringEpisode { episode airingAt } studios(isMain: true) { nodes { name siteUrl } } staff(perPage: 8 sort: RELEVANCE) { edges { role node { name { full } } } } } } }`;
 
 function normalizeTitle(value: string) {
   return value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
@@ -309,10 +310,21 @@ async function findAniListAnime(anime: Anime): Promise<Record<string, any> | nul
 }
 
 export async function getAniListInfo(anime: Anime): Promise<AniListInfo> {
-  const empty: AniListInfo = { studios: [], staff: [], nextEpisode: null, nextAirAt: null };
+  const empty: AniListInfo = { studios: [], staff: [], nextEpisode: null, nextAirAt: null, streamingEpisodes: [] };
   try {
     const matched = await findAniListAnime(anime);
     if (!matched) return empty;
+    const streamingEpisodes = (Array.isArray(matched.streamingEpisodes) ? matched.streamingEpisodes : [])
+      .flatMap((episode: Record<string, any>) => {
+        if (typeof episode.site !== "string" || typeof episode.url !== "string") return [];
+        try {
+          const url = new URL(episode.url);
+          if (url.protocol !== "http:" && url.protocol !== "https:") return [];
+          return [{ title: String(episode.title || "觀看集數"), site: episode.site, url: url.href }];
+        } catch {
+          return [];
+        }
+      });
     return {
       studios: (Array.isArray(matched.studios?.nodes) ? matched.studios.nodes : [])
         .filter((studio: Record<string, any>) => studio.name)
@@ -323,6 +335,7 @@ export async function getAniListInfo(anime: Anime): Promise<AniListInfo> {
         .map((edge: Record<string, any>) => ({ name: String(edge.node.name.full), role: String(edge.role || "") })),
       nextEpisode: typeof matched.nextAiringEpisode?.episode === "number" ? matched.nextAiringEpisode.episode : null,
       nextAirAt: typeof matched.nextAiringEpisode?.airingAt === "number" ? matched.nextAiringEpisode.airingAt : null,
+      streamingEpisodes,
     };
   } catch (error) {
     console.error("Unable to fetch AniList production data", error);
