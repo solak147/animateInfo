@@ -5,6 +5,7 @@ import { HeaderSearch } from "@/components/header-search";
 import { WeeklySchedule } from "@/components/weekly-schedule";
 import { SiteFooter } from "@/components/site-footer";
 import { AnimeFinderWidget } from "@/components/anime-finder-widget";
+import { HomeBannerCarousel } from "@/components/home-banner-carousel";
 import type { Metadata } from "next";
 import "./identify/identify.css";
 
@@ -46,28 +47,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         </section>
       ) : (
         <>
-          <section className="hero">
-            <div className="hero-copy">
-              <div className="eyebrow"><span className="pulse"/> YOUR ANIME RADAR <span className="eyebrow-line"/></div>
-              <h1>本季新番，<br/><em>一眼就掌握。</em></h1>
-              <p>從話題新作到意外神番，整理每季值得追的動畫情報。找到下一部讓你期待每週更新的作品。</p>
-              <div className="hero-actions">
-                <a className="button-primary" href="#season">瀏覽本季新番 <span>↓</span></a>
-                <span className="season-caption">✦ {new Date().getFullYear()} 年度新番情報</span>
-              </div>
-            </div>
-            <div className="hero-art" aria-label="本季動畫精選">
-              <div className="art-orbit orbit-one"/>
-              <div className="art-orbit orbit-two"/>
-              <div className="art-sun"/>
-              <div className="art-label"><small>SEASON DATA</small><strong>{featured?.title || "本季作品資料"}</strong><span>依資料來源列出　✦</span></div>
-              {anime.slice(0, 4).map((item, index) => <div className={`float-poster poster-${index + 1}`} key={item.id}><img src={item.coverImage} alt={item.title}/></div>)}
-              <div className="spark spark-a">✳</div>
-              <div className="spark spark-b">✦</div>
-              <div className="spark spark-c">✧</div>
-              <div className="art-sticker">今季<br/>精選</div>
-            </div>
-          </section>
+          <HomeBannerCarousel
+            featuredTitle={featured?.title || "本季作品資料"}
+            posters={anime.slice(0, 4)}
+          />
           <WeeklySchedule initialWeekday={getTaipeiWeekday()}/>
           <section className="section season-section" id="season">
             <div className="section-head">
