@@ -37,6 +37,7 @@ export default async function MoviesPage({ searchParams }: Props) {
           <Link href="/movies">動畫電影</Link>
           <Link href="/news">動漫新聞</Link>
           <Link href="/seasons">歷年新番</Link>
+          <Link href="/voice-game">台詞模仿</Link>
         </nav>
         <Link className="nav-cta" href="/">回到首頁 <span>↗</span></Link>
       </header>
