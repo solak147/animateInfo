@@ -32,38 +32,38 @@ export function HomeBannerCarousel({
           href="https://comic-two-sigma.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="前往漫畫平台，海量漫畫精彩無限"
+          aria-label="前往漫畫平台，免費閱讀精彩漫畫"
         >
           <img
-            src="/images/comic-banner.png"
-            alt="海量漫畫精彩無限，熱門漫畫經典神作每日更新"
+            src="/images/comic-banner.webp"
+            alt="海量漫畫精彩無限，熱門漫畫、經典神作每日更新"
           />
         </a>
 
         <div className="hero banner-anime-slide">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="pulse"/> YOUR ANIME RADAR <span className="eyebrow-line"/></div>
-            <h1>本季新番，<br/><em>一眼就掌握。</em></h1>
-            <p>從話題新作到意外神番，整理每季值得追的動畫情報。找到下一部讓你期待每週更新的作品。</p>
+            <div className="eyebrow"><span className="pulse" /> YOUR ANIME RADAR <span className="eyebrow-line" /></div>
+            <h1>掌握最新動畫情報<br /><em>一次收藏所有精彩作品</em></h1>
+            <p>追蹤每季新番與人氣作品，掌握最新動畫消息，輕鬆找到下一部想看的作品。</p>
             <div className="hero-actions">
-              <a className="button-primary" href="#season">瀏覽本季新番 <span>↓</span></a>
-              <span className="season-caption">✦ {new Date().getFullYear()} 年度新番情報</span>
+              <a className="button-primary" href="#season">探索新番 <span>→</span></a>
+              <span className="season-caption">{new Date().getFullYear()} 年動畫情報持續更新</span>
             </div>
           </div>
-          <div className="hero-art" aria-label="本季動畫精選">
-            <div className="art-orbit orbit-one"/>
-            <div className="art-orbit orbit-two"/>
-            <div className="art-sun"/>
-            <div className="art-label"><small>SEASON DATA</small><strong>{featuredTitle || "本季作品資料"}</strong><span>依資料來源列出　✦</span></div>
+          <div className="hero-art" aria-label="精選動畫海報">
+            <div className="art-orbit orbit-one" />
+            <div className="art-orbit orbit-two" />
+            <div className="art-sun" />
+            <div className="art-label"><small>SEASON DATA</small><strong>{featuredTitle || "本季精選動畫"}</strong><span>探索本季熱門作品</span></div>
             {posters.slice(0, 4).map((item, index) => (
               <div className={`float-poster poster-${index + 1}`} key={item.id}>
-                <img src={item.coverImage} alt={item.title}/>
+                <img src={item.coverImage} alt={item.title} />
               </div>
             ))}
-            <div className="spark spark-a">✳</div>
-            <div className="spark spark-b">✦</div>
-            <div className="spark spark-c">✧</div>
-            <div className="art-sticker">今季<br/>精選</div>
+            <div className="spark spark-a">✦</div>
+            <div className="spark spark-b">✧</div>
+            <div className="spark spark-c">✦</div>
+            <div className="art-sticker">本季<br />新番</div>
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@ export function HomeBannerCarousel({
             type="button"
             className={activeSlide === slide ? "active" : ""}
             onClick={() => setActiveSlide(slide)}
-            aria-label={`顯示第 ${slide + 1} 張輪播`}
+            aria-label={`切換到第 ${slide + 1} 張輪播`}
             aria-current={activeSlide === slide ? "true" : undefined}
           />
         ))}
