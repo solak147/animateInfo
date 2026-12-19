@@ -68,7 +68,7 @@ export function WeeklySchedule({ initialWeekday }: { initialWeekday: number }) {
       })}
     </div>
     {loading ? <p className="weekly-state">正在載入本週播放資訊…</p> : failed ? <p className="weekly-state">暫時無法取得播放表，請稍後再試。</p> : selectedItems.length ? <div className="weekly-anime-list">
-      {selectedItems.map(item => <Link className="weekly-anime-card" href={`/anime/${item.id}`} key={item.id}>
+      {selectedItems.map(item => <Link className="weekly-anime-card" href={`/anime/${item.id}`} prefetch={false} key={item.id}>
         <img src={item.image} alt={`${item.name}動畫封面`} loading="lazy"/>
         <span className="weekly-anime-copy"><strong>{item.name}</strong><small>{item.airDate || "本週播出"}{item.episodes ? ` · ${item.episodes} 集` : ""}</small></span>
         <span className="weekly-score">{item.score ? `★ ${item.score.toFixed(1)}` : "新作"}</span>
