@@ -10,7 +10,16 @@ import { MobileHomeMenu } from "@/components/mobile-home-menu";
 import type { Metadata } from "next";
 import "./identify/identify.css";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  title: "本季新番動畫與播放資訊",
+  description: "整理本季新番動畫、作品介紹與每週播放表，並提供歷年季度索引與追番指南，快速找到值得看的動畫。",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "本季新番動畫與播放資訊｜新番雷達",
+    description: "查看本季新番動畫、作品介紹、每週播放表與追番指南。",
+    url: "/",
+  },
+};
 
 // Fetch Bangumi data during the request, not during Vercel's static build.
 export const dynamic = "force-dynamic";
