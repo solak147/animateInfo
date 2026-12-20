@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { getSeasonAnime, searchAnime } from "@/lib/bangumi";
 import { AnimeGrid } from "@/components/anime-grid";
 import { HeaderSearch } from "@/components/header-search";
@@ -6,6 +6,7 @@ import { WeeklySchedule } from "@/components/weekly-schedule";
 import { SiteFooter } from "@/components/site-footer";
 import { AnimeFinderWidget } from "@/components/anime-finder-widget";
 import { HomeBannerCarousel } from "@/components/home-banner-carousel";
+import { MobileHomeMenu } from "@/components/mobile-home-menu";
 import type { Metadata } from "next";
 import "./identify/identify.css";
 
@@ -33,6 +34,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
           <Link href="/voice-game">台詞模仿</Link>
         </nav>
         <HeaderSearch initialQuery={query}/>
+        <MobileHomeMenu />
       </header>
       {query ? (
         <section className="section search-results" id="season">
