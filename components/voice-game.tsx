@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   VoiceGameEngine,
   type VoiceGameEngineHandle,
@@ -110,6 +111,7 @@ const initialView: VoiceGameView = {
 };
 
 export function VoiceGame() {
+  const router = useRouter();
   const [view, setView] = useState<VoiceGameView>(initialView);
   const viewRef = useRef(view);
   viewRef.current = view;
@@ -506,6 +508,16 @@ export function VoiceGame() {
 
   return (
     <section className="voice-game">
+      <button
+        className="voice-game-back"
+        type="button"
+        onClick={() => {
+          if (window.history.length > 1) router.back();
+          else router.push("/");
+        }}
+      >
+        <span aria-hidden="true">&#8592;</span> &#x8FD4;&#x56DE;&#x4E0A;&#x4E00;&#x9801;
+      </button>
       <VoiceGameEngine
         ref={engineRef}
         initialState={view}
