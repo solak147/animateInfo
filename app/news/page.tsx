@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import "./news.css";
 
-export const revalidate = 900;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "動漫新聞",
@@ -34,7 +34,7 @@ async function getNews(year: number, month: number): Promise<NewsItem[]> {
     if (acgNews.length) return acgNews;
 
     const response = await fetch(RSS2JSON_URL, {
-      next: { revalidate: 900 },
+      cache: "no-store",
       headers: { Accept: "application/json" },
     });
     if (!response.ok) return [];
@@ -60,7 +60,7 @@ async function getNews(year: number, month: number): Promise<NewsItem[]> {
 
     try {
       const response = await fetch(item.link, {
-        next: { revalidate: 900 },
+        cache: "no-store",
         headers: { Accept: "text/html" },
       });
       if (!response.ok) return "";
@@ -80,7 +80,7 @@ async function getNews(year: number, month: number): Promise<NewsItem[]> {
   async function getAcgCategoryNews(year: number, month: number): Promise<NewsItem[]> {
     try {
       const response = await fetch(`https://acg.gamer.com.tw/news.php?yy=${year}&mm=${month}&p=ANIME`, {
-        next: { revalidate: 900 },
+        cache: "no-store",
         headers: { Accept: "text/html" },
       });
       if (!response.ok) return [];
@@ -133,7 +133,7 @@ async function getNews(year: number, month: number): Promise<NewsItem[]> {
   async function getAcgArticleIds() {
     try {
       const response = await fetch("https://gnn.gamer.com.tw/index.php", {
-        next: { revalidate: 900 },
+        cache: "no-store",
         headers: { Accept: "text/html" },
       });
       if (!response.ok) return new Set<string>();

@@ -129,7 +129,7 @@ export async function searchAnime(keyword: string): Promise<Anime[]> {
       },
       signal: AbortSignal.timeout(8000),
       body: JSON.stringify({ keyword: value, filter: { type: [2] } }),
-      next: { revalidate: 3600 },
+      cache: "no-store",
     });
     if (!response.ok) return [];
     const result = await response.json();
@@ -294,7 +294,7 @@ async function findAniListAnime(anime: Anime): Promise<Record<string, any> | nul
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ query: anilistQuery, variables: { search: title } }),
-      next: { revalidate: 86400 },
+      cache: "no-store",
     });
     if (!response.ok) continue;
     const results = (await response.json()).data?.Page?.media || [];
